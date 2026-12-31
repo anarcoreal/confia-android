@@ -1,0 +1,5 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fundo">#101214</color><color name="cartao">#1B1E21</color><color name="texto">#ECEEF0</color><color name="fraco">#A3ABB3</color><color name="destaque">#79B0FF</color><color name="risco">#FF9D94</color><color name="atencao">#F2BD62</color>
+    <style name="Confia" parent="android:Theme.Material.NoActionBar"><item name="android:colorAccent">@color/destaque</item><item name="android:windowBackground">@color/fundo</item></style>
+</resources>

@@ -1,0 +1,41 @@
+R	codigo	7	0	Pede senha, código ou token	Quem tem o código entra na sua conta. Empresa séria não pede isso por mensagem.	\b(me |nos )?(pass[ae]r?|mand[ae]r?|envi[ae]r?|inform[ae]r?|digit[ae]r?|confirm[ae]r?|fal[ae]r?)\b[^.!?\n]{0,30}\b(codigo|senha|token|cvv)\b
+R	remoto	7	0	Quer instalar app ou acessar seu celular	Acesso remoto deixa outra pessoa mexer no seu banco.	\b(anydesk|teamviewer|rustdesk|acesso remoto|espelhar a tela|compartilh\w+ (a|sua) tela|instal\w+ (o|um|esse|este|nosso) (app|aplicativo) de (seguranca|suporte))\b
+R	arquivo	7	0	Arquivo que pode ser perigoso	Comprovante e boleto não costumam vir em arquivo de aplicativo, compactado ou página. Abrir pode instalar um programa que rouba seus dados.	[\w.-]+\.(apk|exe|msi|scr|bat|vbs|jar|lnk)\b|(?:comprovante|boleto|fatura|recibo|pix|intimacao)[\w-]*(?:\.[\w-]+)?\.(zip|rar|7z|iso|html?)\b
+R	dominio	5	0	Link usa nome de marca fora do endereço conhecido	O endereço cita uma marca, mas não está entre os oficiais que conhecemos. Digite o site oficial você mesmo.	
+R	parente	5	0	Conhecido com número novo	Ligue para o número antigo antes de qualquer coisa.	\b(troquei|mudei) (de|o|meu) (numero|celular|chip|telefone)|\b(numero|chip) novo\b|\bnovo numero\b|salva (esse|este|meu) (numero|contato)
+R	taxa	5	0	Cobra taxa para liberar algo	Pagar para receber prêmio, empréstimo ou encomenda é um roteiro clássico.	\btaxa\b[^.!?\n]{0,45}\b(liber\w+|entrega|desbloque\w+|receber|alfandeg\w+)|\b(liber\w+|desbloque\w+|receber)\b[^.!?\n]{0,45}\btaxa\b
+R	tarefa	4	0	Promete dinheiro fácil	Ganho alto com pouco esforço costuma virar pedido de depósito.	renda extra|dinheiro facil|\bganh\w+ (ate )?r\$ ?\d+[^.!?\n]{0,25}(por dia|diari|por hora)|lucro garantido|retorno garantido|curtir videos|avaliar produtos
+R	banco	4	0	Diz ser banco, empresa ou órgão público	Encerre a conversa e procure o canal oficial por conta própria.	central de (seguranca|atendimento)|(departamento|setor) (de fraude|antifraude|de seguranca)|(aqui e|sou) d[oa] (banco|suporte|nubank|itau|bradesco|santander|caixa|correios|receita)
+R	adiantado	4	0	Quer pagamento antes da entrega	Sem ver o produto nem ter proteção da plataforma, o risco fica todo com você.	\b(pix|pagamento|sinal|entrada|metade|valor)\b[^.!?\n]{0,25}\b(adiantad[oa]|antecipad[oa]|antes)\b|\b(sinal|entrada) (de|para|pra) (r\$|reserv|segur|garant)|\b(manda|faz|faca|envia) (o|um) (pix|sinal)\b[^.!?\n]{0,40}\b(segur|reserv|garant|separ)\w+
+R	fora	3	0	Leva a compra para fora da plataforma	Fora dela você perde a proteção de compra.	(por fora|fora d[oa]) (do |da )?(site|app|plataforma|olx|mercado livre|shopee|enjoei)|\bpor fora\b|sem (a )?taxa do (site|app)
+R	preco	3	0	Preço ou oferta bom demais	Compare com lojas conhecidas antes de se empolgar.	\b([789]\d) ?% (off|de desconto)|abaixo do mercado|preco de custo|lote da receita|(produto|aparelho) apreendido
+R	premio	3	0	Prêmio ou dinheiro que você não esperava	Se você não participou, desconfie.	voce (foi|e) (sortead|contemplad|selecionad|o ganhador|ganhador)|parabens[^.!?\n]{0,30}\bganh|valor(es)? (a receber|esquecid|disponive)|resgat\w+ (seu|o|agora)
+R	segredo	3	1	Pede segredo ou evita ligação	Golpista não quer que alguém te avise.	nao (cont[ae]|fal[ae]|coment[ae])\w* (pra|para|com|a|isso)|nao (posso|da pra|consigo) (falar|atender|ligar)|(microfone|audio|camera) (esta |ta )?(quebrad|com problema)
+R	ameaca	3	0	Ameaça de bloqueio, multa ou processo	O susto serve para você agir sem pensar.	\b(conta|cpf|cnh|cartao|acesso|pix|encomenda|pedido)\b[^.!?\n]{0,35}\b(bloquead|suspens|cancelad|retid|irregular)\w*|sera (bloquead|suspens|cancelad|negativad)|mandado|intimacao
+R	titular	3	0	Pix em nome de outra pessoa	O nome do recebedor deve bater com o de quem vende.	(conta|pix|chave|nome) (e |esta |ta )?(d[oa]|em nome d[oa]) (meu|minha|esposa|marido|socio|socia|primo|prima|irma|irmao|mae|gerente|funcionari)\w*
+R	devolucao	5	0	Pede devolução de um Pix	Veja no extrato se o dinheiro entrou. Se entrou, use só a função de devolver do app do banco, nunca um Pix novo.	\b(devolv\w+|estorn\w+)\b[^.!?\n]{0,40}\b(pix|valor|dinheiro|diferenca|resto)\b|\b(pix|valor)\b[^.!?\n]{0,25}\b(errado|a mais|por engano)\b
+R	comprovante	3	0	Diz que já pagou	O formato não prova nada: PDF e imagem podem ser falsificados, e Pix agendado pode ser cancelado. O que vale é o dinheiro no seu extrato.	\b(fiz|mandei|enviei|transferi|realizei|efetuei|acabei de (fazer|mandar|enviar))\b[^.!?\n]{0,20}\b(pix|pagamento|transferencia|deposito)\b|\bja paguei\b|(segue|ta ai|esta ai|olha) o comprovante|comprovante\w*\.(jpe?g|png|pdf)|\bpix (feito|realizado|agendado)\b
+R	retirada	2	0	Manda outra pessoa buscar	Depois que o motoboy leva, fica muito difícil recuperar o produto.	\b(motoboy|motoqueiro|uber|entregador|portador)\b[^.!?\n]{0,40}\b(indo|busca\w*|retira\w*|pega\w*|chega\w*|caminho)\b|\b(busca\w*|retira\w*|pega\w*)\b[^.!?\n]{0,30}\b(motoboy|motoqueiro|uber|entregador)\b
+R	urgencia	2	0	Pressa para decidir	Pressa tira seu tempo de conferir.	\burgente\b|\bcom pressa\b|so (ate )?hoje|agora mesmo|imediatamente|ultimas? (unidade|vaga|chance|peca)|(tem|outra|outro)[^.!?\n]{0,25}(interessad|na fila)|em (ate )?\d+ ?(min|hora)\w*|expira|ultimo dia
+R	novo	4	0	Site criado há pouco tempo	Loja falsa costuma ficar poucos dias no ar. Site novo não é prova de golpe, mas pede cuidado extra.	
+R	cnpjruim	5	0	CNPJ não está ativo	A empresa consta como baixada, suspensa ou inapta. Confirme antes de pagar.	
+R	cnpjfalso	4	0	CNPJ com número inválido	Os números não formam um CNPJ possível. Pode ser erro de digitação ou dado inventado.	
+R	link	2	0	Link encurtado	Ele esconde para onde você vai.	
+M	correios	correios.com.br
+M	nubank	nubank.com.br,nu.com.br
+M	itau	itau.com.br
+M	bradesco	bradesco.com.br,banco.bradesco
+M	santander	santander.com.br
+M	caixa	caixa.gov.br
+M	mercadolivre	mercadolivre.com.br
+M	mercadopago	mercadopago.com.br
+M	magalu	magalu.com,magalu.com.br
+M	magazineluiza	magazineluiza.com.br
+M	shopee	shopee.com.br
+M	amazon	amazon.com.br,amazon.com
+M	apple	apple.com
+M	serasa	serasa.com.br,serasaexperian.com.br
+M	receita	receita.fazenda.gov.br
+M	govbr	gov.br
+M	whatsapp	whatsapp.com
+C	^(bit\.ly|tinyurl\.com|encurtador\.com\.br|cutt\.ly|is\.gd|t\.ly|shorturl\.at|rb\.gy|goo\.gl|ow\.ly)$

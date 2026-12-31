@@ -1,0 +1,8 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">Confia ou Não</string>
+    <string name="conferir">Conferir no Confia</string>
+    <color name="azul">#1463D8</color><color name="fundo">#F0F2F5</color><color name="cartao">#FFFFFF</color>
+    <color name="texto">#14171A</color><color name="fraco">#5A636C</color><color name="destaque">#1463D8</color><color name="risco">#B3261E</color><color name="atencao">#875200</color>
+    <style name="Confia" parent="android:Theme.Material.Light.NoActionBar"><item name="android:colorAccent">@color/azul</item><item name="android:windowBackground">@color/fundo</item><item name="android:windowLightStatusBar">true</item></style>
+</resources>
